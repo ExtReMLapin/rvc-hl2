@@ -1,7 +1,6 @@
 #!/usr/bin/env bash
 # One-time setup: Applio (pinned), its Python packages, the feature/pitch models, and the HL2 voice models.
 #   ./install.sh            (needs git and Python 3.10-3.12; uses uv if it is installed)
-#   HF_TOKEN=hf_xxx ./install.sh   while the model repos are private
 set -euo pipefail
 cd "$(dirname "$0")"
 APPLIO_REF=8463492a80132634fb624a880988a5846b18461d
