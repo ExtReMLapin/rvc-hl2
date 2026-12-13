@@ -15,7 +15,7 @@ https://github.com/user-attachments/assets/2ffaef13-3e39-4fed-89f7-08e219040d8f
 <details>
 <summary><b>6 more examples (click to open)</b></summary>
 
-These are real game lines, but none of them was in the training data.
+"Sector four is secure, moving to checkpoint." is made up too. The others are real game lines, kept out of the training data.
 
 **Stabilization team holding in position.**
 
