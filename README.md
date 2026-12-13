@@ -8,12 +8,18 @@ Give it any recording of someone speaking (your own voice, a TTS take) and it co
 
 Each clip plays the input first, then the same line after the model. The inputs are ElevenLabs stock voices, available on any account, made with eleven_v4 and default settings. The prompt is the whole text, nothing else.
 
+**Steady. Hold your ground, I'm right here.** This line is not in Half-Life 2: the model never heard it, in training or anywhere else. It comes from the custom lines a soldier AI addon needs.
+
+https://github.com/user-attachments/assets/2ffaef13-3e39-4fed-89f7-08e219040d8f
+
+<details>
+<summary><b>6 more examples (click to open)</b></summary>
+
+These are real game lines, but none of them was in the training data.
+
 **Stabilization team holding in position.**
 
 https://github.com/user-attachments/assets/1929c273-a2aa-493a-a5e3-c76aa65b8b7f
-
-<details>
-<summary><b>5 more examples (click to open)</b></summary>
 
 **Target blackout, sweep to resume.**
 
