@@ -21,7 +21,7 @@ The Brian lines were made with `convert.py --speed 1.5`. The Harry take was sped
 
 ## Install
 
-You need git, Python 3.10 to 3.12, and an NVIDIA GPU (a CPU works too, slowly).
+You need git, Python 3.10 to 3.12, about 6 GB of free disk space, and an NVIDIA GPU (a CPU works too, slowly).
 
 Linux:
 

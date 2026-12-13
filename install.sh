@@ -12,10 +12,10 @@ git -C applio checkout --quiet "$APPLIO_REF"
 
 if command -v uv >/dev/null; then
   uv venv --quiet -p 3.12 applio/.venv
-  uv pip install --quiet -p applio/.venv/bin/python -r applio/requirements-engine.txt
+  uv pip install --quiet -p applio/.venv/bin/python -r applio/requirements-engine.txt --extra-index-url https://download.pytorch.org/whl/cu128 --index-strategy unsafe-best-match
 else
   python3 -m venv applio/.venv
-  applio/.venv/bin/pip install --quiet -r applio/requirements-engine.txt
+  applio/.venv/bin/pip install --quiet -r applio/requirements-engine.txt --extra-index-url https://download.pytorch.org/whl/cu128
 fi
 
 (cd applio && .venv/bin/python core.py prerequisites --no-pretraineds-hifigan --models --no-exe)
