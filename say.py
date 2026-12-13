@@ -4,7 +4,8 @@
     say "Viscerator deployed." --voice mpf          -> Metrocop
     say "Hold the line." -o hold.wav                -> choose the output file
 
-Needs an ElevenLabs API key: set ELEVENLABS_API_KEY in the environment, or put the line
+Needs an ElevenLabs API key (the spoken take comes from ElevenLabs; a free account can create one).
+Set ELEVENLABS_API_KEY in the environment, or put the line
 ELEVENLABS_API_KEY=... in a .env file next to this script (see .env.example; .env is never committed).
 Each call costs ElevenLabs credits (about half a credit per character with eleven_v4). Nothing is retried.
 Without a key, record the line yourself and use convert.py.
@@ -44,8 +45,11 @@ def api_key():
             k, sep, v = line.strip().partition("=")
             if sep and k.strip() == "ELEVENLABS_API_KEY" and v.strip():
                 return v.strip().strip("\"'")
-    sys.exit("no ElevenLabs API key: set ELEVENLABS_API_KEY, or copy .env.example to .env and fill it in.\n"
-             "Without a key, record the line yourself and run convert.py on it.")
+    sys.exit("no ElevenLabs API key found. `say` needs one, because the spoken take comes from ElevenLabs.\n"
+             "  1. Create an account at https://elevenlabs.io (a free account is enough to try it)\n"
+             "  2. Create an API key in your profile (Developers / API keys)\n"
+             "  3. Set it: ELEVENLABS_API_KEY in your environment, or copy .env.example to .env and put the key after the =\n"
+             "No account? Record the line yourself and run convert.py on it: that needs no key.")
 
 
 slug = re.sub(r"[^a-z0-9]+", "_", a.text.lower()).strip("_")[:48] or "line"
@@ -64,7 +68,10 @@ try:
         open(tts, "wb").write(r.read())
         cost = r.headers.get("character-cost") or r.headers.get("x-character-count")
 except urllib.error.HTTPError as e:
-    sys.exit("ElevenLabs refused the request (HTTP %d): %s" % (e.code, e.read().decode(errors="replace")[:500]))
+    hint = {401: "\nThe key was rejected: check ELEVENLABS_API_KEY / .env.",
+            402: "\nYour plan does not allow this request (model, voice or API use): check your ElevenLabs plan.",
+            429: "\nOut of credits or too many requests: check your ElevenLabs usage."}.get(e.code, "")
+    sys.exit("ElevenLabs refused the request (HTTP %d): %s%s" % (e.code, e.read().decode(errors="replace")[:500], hint))
 print("TTS take: %s%s" % (tts, " (%s credits)" % cost if cost else ""))
 
 r = subprocess.run([sys.executable, os.path.join(HERE, "convert.py"), tts, "-o", out, "--voice", a.voice,

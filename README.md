@@ -11,6 +11,11 @@ Models on Hugging Face:
 
 Give it any recording of someone speaking (your own voice, a TTS take) and it comes out with the Combine soldier's or the Metrocop's radio voice. The model only changes the voice: the words, the timing and the intonation come from your recording, so say or generate the line the way they would on the radio: flat, clipped, fast.
 
+Two ways to use it:
+
+- **`convert.py`**: you bring the recording (your own voice, any TTS). No account and no key needed, everything runs on your machine.
+- **`say`**: you type the text and it does everything. This one **needs an [ElevenLabs](https://elevenlabs.io) API key**, because the spoken take comes from ElevenLabs. See [From text, in one command](#from-text-in-one-command).
+
 ## Listen
 
 Each clip plays the input first, then the same line after the model. The inputs are ElevenLabs stock voices, available on any account, made with eleven_v4 and default settings. The prompt is the whole text, nothing else.
@@ -130,7 +135,9 @@ Any voice works as input, but a deep male voice gives the best result.
 
 ### From text, in one command
 
-With an [ElevenLabs](https://elevenlabs.io) API key, `say` writes the line for you: it asks ElevenLabs for a take (stock voice Brian, `eleven_v4`), speeds it up 1.5 times, and runs the model on it.
+`say` needs an [ElevenLabs](https://elevenlabs.io) API key. It asks ElevenLabs for a take of your text (stock voice Brian, `eleven_v4`), speeds it up 1.5 times, and runs the model on it. Without a key it stops right away with an error; use `convert.py` on your own recording instead.
+
+To get a key: create an ElevenLabs account, then open your profile and create an API key (Developers / API keys). A free account comes with a monthly credit allowance, which is enough to try `say` on a few lines. Check on ElevenLabs that your plan allows API use, and read their terms: the free plan is for non-commercial use and asks for attribution. That is their rule for the take, not ours.
 
 ```
 .\say "Sector four is secure, moving to checkpoint."               # Windows (PowerShell)
