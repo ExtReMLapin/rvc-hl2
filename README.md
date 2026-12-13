@@ -12,6 +12,9 @@ Each clip plays the input first, then the same line after the model. The inputs 
 
 https://github.com/user-attachments/assets/1929c273-a2aa-493a-a5e3-c76aa65b8b7f
 
+<details>
+<summary><b>5 more examples (click to open)</b></summary>
+
 **Target blackout, sweep to resume.**
 
 https://github.com/user-attachments/assets/de7fa140-5755-4747-8e12-6b5487d5e52b
@@ -31,6 +34,8 @@ https://github.com/user-attachments/assets/9b9c19e7-6c38-4b72-825f-4110c15ac7ef
 **We have non-tagged viromes. (Harry)**
 
 https://github.com/user-attachments/assets/86ec22d5-bced-48bf-804f-b2715981bea7
+
+</details>
 
 The Brian lines were made with `convert.py --speed 1.5`. The Harry take was sped up to the game line's length first. The last two clips show that the input voice barely matters: two different speakers come out as the same soldier. A deep input voice works best.
 
