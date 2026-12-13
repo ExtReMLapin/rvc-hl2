@@ -140,7 +140,7 @@ With an [ElevenLabs](https://elevenlabs.io) API key, `say` writes the line for y
 
 The result goes to `out/<text>_<voice>.wav`, and the ElevenLabs take to `out/tts/`. `-o` chooses the output file; `--speed`, `--eleven-voice` and `--eleven-model` change the take.
 
-The key is read from the `ELEVENLABS_API_KEY` environment variable, or from a `.env` file in this folder: copy `.env.example` to `.env` and put the key after the `=`. `.env` is ignored by git. Each line costs ElevenLabs credits, about one per character, and nothing is retried.
+The key is read from the `ELEVENLABS_API_KEY` environment variable, or from a `.env` file in this folder: copy `.env.example` to `.env` and put the key after the `=`. `.env` is ignored by git. Each line costs ElevenLabs credits (about half a credit per character with eleven_v4; `say` prints the cost), and nothing is retried.
 
 ## The models
 

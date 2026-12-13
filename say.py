@@ -6,7 +6,7 @@
 
 Needs an ElevenLabs API key: set ELEVENLABS_API_KEY in the environment, or put the line
 ELEVENLABS_API_KEY=... in a .env file next to this script (see .env.example; .env is never committed).
-Each call costs ElevenLabs credits, about one per character. Nothing is retried.
+Each call costs ElevenLabs credits (about half a credit per character with eleven_v4). Nothing is retried.
 Without a key, record the line yourself and use convert.py.
 """
 import argparse
