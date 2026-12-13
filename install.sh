@@ -5,7 +5,7 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 APPLIO_REF=8463492a80132634fb624a880988a5846b18461d
-VOICES="${VOICES:-ota}"
+VOICES="${VOICES:-ota mpf}"
 
 [ -d applio ] || git clone --quiet https://github.com/IAHispano/Applio.git applio
 git -C applio checkout --quiet "$APPLIO_REF"

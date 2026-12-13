@@ -1,12 +1,14 @@
 # rvc-hl2
 
-RVC voice models for the Half-Life 2 Combine soldier radio voice (Overwatch Transhuman Arm), and a small script to use them.
+RVC voice models for two Half-Life 2 Combine voices, the Combine soldier (Overwatch Transhuman Arm) and the Metrocop (Civil Protection), and a small script to use them.
 
-Give it any recording of someone speaking (your own voice, a TTS take) and it comes out with the Combine soldier's radio voice. The model only changes the voice: the words, the timing and the intonation come from your recording, so say or generate the line the way a soldier would on the radio: flat, clipped, fast.
+Give it any recording of someone speaking (your own voice, a TTS take) and it comes out with the Combine soldier's or the Metrocop's radio voice. The model only changes the voice: the words, the timing and the intonation come from your recording, so say or generate the line the way they would on the radio: flat, clipped, fast.
 
 ## Listen
 
 Each clip plays the input first, then the same line after the model. The inputs are ElevenLabs stock voices, available on any account, made with eleven_v4 and default settings. The prompt is the whole text, nothing else.
+
+### Combine soldier (`--voice ota`)
 
 **Steady. Hold your ground, I'm right here.** This line is not in Half-Life 2: the model never heard it, in training or anywhere else. It comes from the custom lines a soldier AI addon needs.
 
@@ -45,7 +47,38 @@ https://github.com/user-attachments/assets/86ec22d5-bced-48bf-804f-b2715981bea7
 
 The Brian lines were made with `convert.py --speed 1.5`. The Harry take was sped up to the game line's length first. The last two clips show that the input voice barely matters: two different speakers come out as the same soldier. A deep input voice works best.
 
-The same clips as MP3 files are in [examples](examples).
+### Metrocop (`--voice mpf`)
+
+**I can't hold them! Get me out of here!** Not in Half-Life 2 either: the model never heard it.
+
+https://github.com/user-attachments/assets/422ac796-284f-4d40-afc9-5260f0547fad
+
+<details>
+<summary><b>4 more examples (click to open)</b></summary>
+
+These are real game lines, kept out of the training data.
+
+**Officer under fire, taking cover!**
+
+https://github.com/user-attachments/assets/fe14adba-eb78-426e-a5b0-d8a6b859c101
+
+**That's a grenade!**
+
+https://github.com/user-attachments/assets/b7658641-db4c-4fec-9436-3e1b14e8416f
+
+**Alright, you can go.**
+
+https://github.com/user-attachments/assets/fdabd99b-71e5-4bae-bdf8-9713dc3ee15b
+
+**Viscerator deployed.**
+
+https://github.com/user-attachments/assets/f8891210-c876-4377-9d6a-31162f39c49d
+
+</details>
+
+All Metrocop clips use Brian with `--speed 1.5`.
+
+The same clips as MP3 files are in [examples](examples) (Metrocop ones in [examples/mpf](examples/mpf)).
 
 ## Install
 
@@ -67,7 +100,7 @@ cd rvc-hl2
 .\install.ps1
 ```
 
-This fetches [Applio](https://github.com/IAHispano/Applio) at a fixed commit, its Python packages (about 5 GB with PyTorch), the ContentVec and RMVPE models it needs, and the voice model from Hugging Face ([LPN64/rvc-hl2-ota](https://huggingface.co/LPN64/rvc-hl2-ota)).
+This fetches [Applio](https://github.com/IAHispano/Applio) at a fixed commit, its Python packages (about 5 GB with PyTorch), the ContentVec and RMVPE models it needs, and both voice models from Hugging Face ([LPN64/rvc-hl2-ota](https://huggingface.co/LPN64/rvc-hl2-ota), [LPN64/rvc-hl2-mpf](https://huggingface.co/LPN64/rvc-hl2-mpf)). To fetch only one, set `VOICES` first: `VOICES=ota ./install.sh` on Linux, `$env:VOICES="ota"` on Windows.
 
 ## Use
 
@@ -80,6 +113,7 @@ The result goes to `out/my_line.wav`. Pass a folder instead of a file to convert
 
 Options worth knowing:
 
+- `--voice` (default `ota`): `ota` for the Combine soldier, `mpf` for the Metrocop.
 - `--index-rate` (default 1.0): how much the voice is pulled towards the game recordings. Lower it if words get mushy.
 - `--protect` (default 0.33): keeps more of the consonants and breaths of your recording.
 - `--pitch` (default 0): semitones up or down, if your voice is much higher or lower than the soldier's.
@@ -87,15 +121,22 @@ Options worth knowing:
 
 Any voice works as input, but a deep male voice gives the best result.
 
-## The model
+## The models
+
+Combine soldier, `rvc-hl2-ota`:
 
 - RVC v2, 40 kHz, ContentVec features, RMVPE pitch, trained with Applio.
 - Data: the 173 short, clean Combine soldier lines of Half-Life 2, about two minutes. The Nova Prospekt radio chatter and the radio on/off beeps were left out: they carry beeps and radio hiss.
 - 600 epochs. Checkpoints were compared on 40 game lines kept out of training: 600 had the lowest error, and by ear 300, 600 and 1000 sound the same.
-- A Metrocop (Civil Protection) model will follow as `rvc-hl2-mpf`.
+
+Metrocop, `rvc-hl2-mpf`:
+
+- Same settings.
+- Data: 278 of the 318 Metrocop lines of Half-Life 2, about five minutes. The other 40 were kept out to compare checkpoints.
+- 800 epochs, the lowest error on those 40 lines (1000 epochs were trained; 400, 800 and 1000 are very close).
 
 ## Credits and rights
 
-This is an unofficial fan project, not affiliated with or endorsed by Valve. The voice and the recordings the model learned from belong to Valve Corporation. Use it for mods, fan content and fun, and do not pass anything off as official.
+This is an unofficial fan project, not affiliated with or endorsed by Valve. The voices and the recordings the models learned from belong to Valve Corporation. Use it for mods, fan content and fun, and do not pass anything off as official.
 
 The code in this repository is under the MIT licence. Applio and RVC are MIT too.

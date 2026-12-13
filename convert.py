@@ -1,8 +1,9 @@
-"""Turn any speech recording into the Half-Life 2 Combine soldier radio voice (RVC model).
+"""Turn any speech recording into a Half-Life 2 Combine radio voice: Combine soldier or Metrocop (RVC models).
 
     python convert.py take.wav                    -> out/take.wav
     python convert.py takes/ -o converted/        -> every audio file in the folder
     python convert.py take.wav --speed 1.4        -> speed the take up first (TTS is slower than the game)
+    python convert.py take.wav --voice mpf        -> Metrocop instead of Combine soldier
 
 Run install.sh (or install.ps1) once first.
 """
@@ -19,7 +20,7 @@ AUDIO = (".wav", ".mp3", ".flac", ".ogg", ".m4a")
 ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
 ap.add_argument("input", help="an audio file or a folder of audio files")
 ap.add_argument("-o", "--out", default="out", help="output folder, or a .wav path for a single file (default: out/)")
-ap.add_argument("--voice", default="ota", help="model name: ota (Combine soldier); mpf later")
+ap.add_argument("--voice", default="ota", choices=["ota", "mpf"], help="ota = Combine soldier (default), mpf = Metrocop")
 ap.add_argument("--speed", type=float, default=1.0, help="speed the input up (>1) or down (<1) before converting, pitch kept (default 1.0)")
 ap.add_argument("--index-rate", type=float, default=1.0, help="0..1, how much the voice leans on the game recordings (default 1.0)")
 ap.add_argument("--protect", type=float, default=0.33, help="0..0.5, keeps consonants and breaths of the input (default 0.33)")

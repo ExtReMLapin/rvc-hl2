@@ -2,7 +2,7 @@
 #   .\install.ps1                     (needs git and Python 3.10-3.12 on PATH)
 Set-Location $PSScriptRoot
 $ref = "8463492a80132634fb624a880988a5846b18461d"
-$voices = if ($env:VOICES) { $env:VOICES -split " " } else { @("ota") }
+$voices = if ($env:VOICES) { $env:VOICES -split " " } else { @("ota", "mpf") }
 
 function Invoke-Step($what, [scriptblock]$cmd) {
   Write-Host "== $what"
