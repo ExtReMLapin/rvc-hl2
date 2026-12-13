@@ -6,18 +6,35 @@ Give it any recording of someone speaking (your own voice, a TTS take) and it co
 
 ## Listen
 
-The inputs are ElevenLabs stock voices, available on any account, made with eleven_v4 and default settings. The prompt is the whole text, nothing else.
+Each clip plays the input first, then the same line after the model. The inputs are ElevenLabs stock voices, available on any account, made with eleven_v4 and default settings. The prompt is the whole text, nothing else.
 
-| prompt | voice | before | after |
-|---|---|---|---|
-| Stabilization team holding in position. | Brian | [input](examples/stabilizationteamholding_input.mp3) | [output](examples/stabilizationteamholding.mp3) |
-| Target blackout, sweep to resume. | Brian | [input](examples/targetblackout_input.mp3) | [output](examples/targetblackout.mp3) |
-| Ready weapons, possible hostiles inbound. | Brian | [input](examples/readyweaponshostilesinbound_input.mp3) | [output](examples/readyweaponshostilesinbound.mp3) |
-| Sector four is secure, moving to checkpoint. | Brian | [input](examples/sectorfoursecure_input.mp3) | [output](examples/sectorfoursecure.mp3) |
-| We have non-tagged viromes. | Brian | [input](examples/viromes_input.mp3) | [output](examples/viromes.mp3) |
-| We have non-tagged viromes. | Harry | [input](examples/viromes_harry_input.mp3) | [output](examples/viromes_harry.mp3) |
+**Stabilization team holding in position.**
 
-The Brian lines were made with `convert.py --speed 1.5`. The Harry take was sped up to the game line's length first. The last two rows show that the input voice barely matters: two different speakers come out as the same soldier. A deep input voice works best.
+https://github.com/user-attachments/assets/86ec22d5-bced-48bf-804f-b2715981bea7
+
+**Target blackout, sweep to resume.**
+
+https://github.com/user-attachments/assets/9b9c19e7-6c38-4b72-825f-4110c15ac7ef
+
+**Ready weapons, possible hostiles inbound.**
+
+https://github.com/user-attachments/assets/f71381fe-b110-43e3-a1ce-f900af10bebd
+
+**Sector four is secure, moving to checkpoint.**
+
+https://github.com/user-attachments/assets/53358679-691f-49f4-ae8d-0eac1446387d
+
+**We have non-tagged viromes. (Brian)**
+
+https://github.com/user-attachments/assets/de7fa140-5755-4747-8e12-6b5487d5e52b
+
+**We have non-tagged viromes. (Harry)**
+
+https://github.com/user-attachments/assets/1929c273-a2aa-493a-a5e3-c76aa65b8b7f
+
+The Brian lines were made with `convert.py --speed 1.5`. The Harry take was sped up to the game line's length first. The last two clips show that the input voice barely matters: two different speakers come out as the same soldier. A deep input voice works best.
+
+The same clips as MP3 files are in [examples](examples).
 
 ## Install
 
