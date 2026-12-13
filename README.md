@@ -1,0 +1,73 @@
+# rvc-hl2
+
+RVC voice models for the Half-Life 2 Combine soldier radio voice (Overwatch Transhuman Arm), and a small script to use them.
+
+Give it any recording of someone speaking (your own voice, a TTS take) and it comes out with the Combine soldier's radio voice. The model only changes the voice: the words, the timing and the intonation come from your recording, so say or generate the line the way a soldier would on the radio: flat, clipped, fast.
+
+## Listen
+
+The inputs are ElevenLabs stock voices, available on any account, made with eleven_v4 and default settings. The prompt is the whole text, nothing else.
+
+| prompt | voice | before | after |
+|---|---|---|---|
+| Stabilization team holding in position. | Brian | [input](examples/stabilizationteamholding_input.mp3) | [output](examples/stabilizationteamholding.mp3) |
+| Target blackout, sweep to resume. | Brian | [input](examples/targetblackout_input.mp3) | [output](examples/targetblackout.mp3) |
+| Ready weapons, possible hostiles inbound. | Brian | [input](examples/readyweaponshostilesinbound_input.mp3) | [output](examples/readyweaponshostilesinbound.mp3) |
+| Sector four is secure, moving to checkpoint. | Brian | [input](examples/sectorfoursecure_input.mp3) | [output](examples/sectorfoursecure.mp3) |
+| We have non-tagged viromes. | Brian | [input](examples/viromes_input.mp3) | [output](examples/viromes.mp3) |
+| We have non-tagged viromes. | Harry | [input](examples/viromes_harry_input.mp3) | [output](examples/viromes_harry.mp3) |
+
+The Brian lines were made with `convert.py --speed 1.5`. The Harry take was sped up to the game line's length first. The last two rows show that the input voice barely matters: two different speakers come out as the same soldier. A deep input voice works best.
+
+## Install
+
+You need git, Python 3.10 to 3.12, and an NVIDIA GPU (a CPU works too, slowly).
+
+Linux:
+
+```
+git clone https://github.com/ExtReMLapin/rvc-hl2
+cd rvc-hl2
+./install.sh
+```
+
+Windows (PowerShell):
+
+```
+git clone https://github.com/ExtReMLapin/rvc-hl2
+cd rvc-hl2
+.\install.ps1
+```
+
+This fetches [Applio](https://github.com/IAHispano/Applio) at a fixed commit, its Python packages (about 5 GB with PyTorch), the ContentVec and RMVPE models it needs, and the voice model from Hugging Face ([LPN64/rvc-hl2-ota](https://huggingface.co/LPN64/rvc-hl2-ota)).
+
+## Use
+
+```
+applio/.venv/bin/python convert.py my_line.wav            # Linux
+applio\.venv\Scripts\python convert.py my_line.wav        # Windows
+```
+
+The result goes to `out/my_line.wav`. Pass a folder instead of a file to convert everything in it, and `-o` to choose where the results go.
+
+Options worth knowing:
+
+- `--index-rate` (default 1.0): how much the voice is pulled towards the game recordings. Lower it if words get mushy.
+- `--protect` (default 0.33): keeps more of the consonants and breaths of your recording.
+- `--pitch` (default 0): semitones up or down, if your voice is much higher or lower than the soldier's.
+- `--speed` (default 1.0): speeds the input up before converting, pitch kept. The soldiers in the game talk about 1.7 times faster than a typical TTS take; 1.3 to 1.5 is a good start.
+
+Any voice works as input, but a deep male voice gives the best result.
+
+## The model
+
+- RVC v2, 40 kHz, ContentVec features, RMVPE pitch, trained with Applio.
+- Data: the 173 short, clean Combine soldier lines of Half-Life 2, about two minutes. The Nova Prospekt radio chatter and the radio on/off beeps were left out: they carry beeps and radio hiss.
+- 600 epochs. Checkpoints were compared on 40 game lines kept out of training: 600 had the lowest error, and by ear 300, 600 and 1000 sound the same.
+- A Metrocop (Civil Protection) model will follow as `rvc-hl2-mpf`.
+
+## Credits and rights
+
+This is an unofficial fan project, not affiliated with or endorsed by Valve. The voice and the recordings the model learned from belong to Valve Corporation. Use it for mods, fan content and fun, and do not pass anything off as official.
+
+The code in this repository is under the MIT licence. Applio and RVC are MIT too.
