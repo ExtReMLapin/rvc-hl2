@@ -2,6 +2,13 @@
 
 RVC voice models for two Half-Life 2 Combine voices, the Combine soldier (Overwatch Transhuman Arm) and the Metrocop (Civil Protection), and a small script to use them.
 
+Models on Hugging Face:
+
+- Combine soldier: [LPN64/rvc-hl2-ota](https://huggingface.co/LPN64/rvc-hl2-ota)
+- Metrocop: [LPN64/rvc-hl2-mpf](https://huggingface.co/LPN64/rvc-hl2-mpf)
+
+`install.sh` and `install.ps1` download both for you.
+
 Give it any recording of someone speaking (your own voice, a TTS take) and it comes out with the Combine soldier's or the Metrocop's radio voice. The model only changes the voice: the words, the timing and the intonation come from your recording, so say or generate the line the way they would on the radio: flat, clipped, fast.
 
 ## Listen
@@ -116,8 +123,8 @@ Options worth knowing:
 - `--voice` (default `ota`): `ota` for the Combine soldier, `mpf` for the Metrocop.
 - `--index-rate` (default 1.0): how much the voice is pulled towards the game recordings. Lower it if words get mushy.
 - `--protect` (default 0.33): keeps more of the consonants and breaths of your recording.
-- `--pitch` (default 0): semitones up or down, if your voice is much higher or lower than the soldier's.
-- `--speed` (default 1.0): speeds the input up before converting, pitch kept. The soldiers in the game talk about 1.7 times faster than a typical TTS take; 1.3 to 1.5 is a good start.
+- `--pitch` (default 0): semitones up or down, if your voice is much higher or lower than the Combine voice.
+- `--speed` (default 1.0): speeds the input up before converting, pitch kept. The Combine in the game talk about 1.7 times faster than a typical TTS take; 1.3 to 1.5 is a good start.
 
 Any voice works as input, but a deep male voice gives the best result.
 
