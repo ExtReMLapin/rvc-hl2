@@ -138,7 +138,7 @@ With an [ElevenLabs](https://elevenlabs.io) API key, `say` writes the line for y
 ./say.sh "Sector four is secure, moving to checkpoint."            # Linux
 ```
 
-The result goes to `out/<text>_<voice>.wav`, and the ElevenLabs take to `out/tts/`. `-o` chooses the output file; `--speed`, `--eleven-voice` and `--eleven-model` change the take.
+The result goes to `out/<text>_<voice>.wav`, and the ElevenLabs take to `out/tts/`. `-o` chooses the output file; `--speed`, `--eleven-voice` and `--eleven-model` change the take, and `--language fr` (any ISO code) forces the language of the take; by default ElevenLabs guesses it from the text. The models only heard English lines, so other languages come out with an accent.
 
 The key is read from the `ELEVENLABS_API_KEY` environment variable, or from a `.env` file in this folder: copy `.env.example` to `.env` and put the key after the `=`. `.env` is ignored by git. Each line costs ElevenLabs credits (about half a credit per character with eleven_v4; `say` prints the cost), and nothing is retried.
 

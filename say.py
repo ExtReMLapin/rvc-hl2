@@ -28,6 +28,7 @@ ap.add_argument("-o", "--out", help="output .wav (default: out/<text>_<voice>.wa
 ap.add_argument("--speed", type=float, default=1.5, help="speed-up of the TTS take before conversion (default 1.5)")
 ap.add_argument("--eleven-voice", default=BRIAN, help="ElevenLabs voice id of the input take (default: Brian)")
 ap.add_argument("--eleven-model", default="eleven_v4", help="ElevenLabs model (default eleven_v4)")
+ap.add_argument("--language", help="force the TTS language, ISO code such as en, fr, de (default: guessed from the text). The models learned English lines only: other languages keep an accent")
 ap.add_argument("--index-rate", default="1.0", help="passed to convert.py (default 1.0)")
 ap.add_argument("--protect", default="0.33", help="passed to convert.py (default 0.33)")
 a = ap.parse_args()
@@ -56,7 +57,7 @@ os.makedirs(os.path.dirname(tts), exist_ok=True)
 
 req = urllib.request.Request(
     "https://api.elevenlabs.io/v1/text-to-speech/%s?output_format=mp3_44100_128" % a.eleven_voice,
-    data=json.dumps({"text": a.text, "model_id": a.eleven_model}).encode(),
+    data=json.dumps(dict({"text": a.text, "model_id": a.eleven_model}, **({"language_code": a.language} if a.language else {}))).encode(),
     headers={"xi-api-key": api_key(), "Content-Type": "application/json", "Accept": "audio/mpeg"})
 try:
     with urllib.request.urlopen(req, timeout=120) as r:
