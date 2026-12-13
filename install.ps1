@@ -12,7 +12,12 @@ function Invoke-Step($what, [scriptblock]$cmd) {
 
 if (-not (Test-Path applio)) { Invoke-Step "clone Applio" { git clone --quiet https://github.com/IAHispano/Applio.git applio } }
 Invoke-Step "pin Applio" { git -C applio checkout --quiet $ref }
-if (-not (Test-Path applio\.venv)) { Invoke-Step "create venv" { python -m venv applio\.venv } }
+# Applio needs Python 3.10-3.12: take one through the py launcher if there is one, else python on PATH
+$base = @("python")
+if (Get-Command py -ErrorAction SilentlyContinue) {
+  foreach ($v in "3.12", "3.11", "3.10") { py "-$v" -c "1" 2>$null; if ($LASTEXITCODE -eq 0) { $base = @("py", "-$v"); break } }
+}
+if (-not (Test-Path applio\.venv)) { Invoke-Step "create venv ($base)" { & $base[0] $base[1..9] -m venv applio\.venv } }
 $py = "applio\.venv\Scripts\python.exe"
 Invoke-Step "install packages (PyTorch with CUDA, a few GB)" {
   & $py -m pip install --quiet --disable-pip-version-check -r applio\requirements-engine.txt --extra-index-url https://download.pytorch.org/whl/cu128

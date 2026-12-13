@@ -2,3 +2,5 @@ applio/
 models/
 out/
 __pycache__/
+.env
+.cache/

@@ -128,6 +128,20 @@ Options worth knowing:
 
 Any voice works as input, but a deep male voice gives the best result.
 
+### From text, in one command
+
+With an [ElevenLabs](https://elevenlabs.io) API key, `say` writes the line for you: it asks ElevenLabs for a take (stock voice Brian, `eleven_v4`), speeds it up 1.5 times, and runs the model on it.
+
+```
+.\say "Sector four is secure, moving to checkpoint."               # Windows (PowerShell)
+.\say "Viscerator deployed." --voice mpf
+./say.sh "Sector four is secure, moving to checkpoint."            # Linux
+```
+
+The result goes to `out/<text>_<voice>.wav`, and the ElevenLabs take to `out/tts/`. `-o` chooses the output file; `--speed`, `--eleven-voice` and `--eleven-model` change the take.
+
+The key is read from the `ELEVENLABS_API_KEY` environment variable, or from a `.env` file in this folder: copy `.env.example` to `.env` and put the key after the `=`. `.env` is ignored by git. Each line costs ElevenLabs credits, about one per character, and nothing is retried.
+
 ## The models
 
 Combine soldier, `rvc-hl2-ota`:
